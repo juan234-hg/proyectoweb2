@@ -1,0 +1,19 @@
+<div class="container">
+  <nav *ngIf="showNav" class="z-depth-2">
+    <div class="nav-wrapper purple darken-3 gradient-nav">
+      <a href="#!" class="brand-logo left">Eventos</a>
+      <!-- Menú principal renderizado por el componente aside pero ahora dentro del nav -->
+      <div class="top-aside">
+        <app-aside></app-aside>
+      </div>
+    </div>
+  </nav>
+
+  <div class="row main-layout">
+    <div class="col s12">
+      <div class="content-card z-depth-2">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>

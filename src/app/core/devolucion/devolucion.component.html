@@ -1,0 +1,32 @@
+<div class="page">
+  <h2>Devoluciones</h2>
+
+  <label>Nombre del salón
+    <input type="text" [(ngModel)]="selectedSalon" placeholder="Ingrese nombre del salón" />
+    <div class="info-text">Salones registrados: {{ (salonesResource.value()?.data ?? []).length }}</div>
+  </label>
+
+  <div class="inventory">
+    <div>Mesas disponibles: {{ disponibleMesas() }}</div>
+    <div>Sillas disponibles: {{ disponibleSillas() }}</div>
+  </div>
+
+  <label>Faltan mesas
+    <input type="number" [(ngModel)]="faltaMesas" />
+  </label>
+  <label>Precio por mesa
+    <input type="number" [(ngModel)]="precioMesa" />
+  </label>
+
+  <label>Faltan sillas
+    <input type="number" [(ngModel)]="faltaSillas" />
+  </label>
+  <label>Precio por silla
+    <input type="number" [(ngModel)]="precioSilla" />
+  </label>
+
+  <div class="actions">
+    <button class="btn primary" (click)="registrarDevolucion()">Registrar devolución</button>
+  </div>
+</div>
+<p>devolucion works!</p>

@@ -1,0 +1,6 @@
+.register-page { display:flex; justify-content:center; padding:2rem }
+.form-card { max-width:480px; padding:1.5rem; background:white; border-radius:10px }
+.form-header h3 { margin:0 0 .5rem }
+.form-group { margin-bottom:1rem }
+.form-control { width:100%; padding:.6rem; border-radius:6px; border:1px solid #ddd }
+.btn.primary.wide { width:100% }

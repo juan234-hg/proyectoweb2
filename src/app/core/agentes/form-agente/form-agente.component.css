@@ -1,0 +1,364 @@
+/* 📦 Contenedor del formulario */
+.form-agente-container {
+  max-width: 700px;
+  margin: 0 auto;
+  animation: slideIn 0.3s ease-out;
+  background: linear-gradient(165deg, #ffffff 0%, #fff5f5 100%);
+  border: 1px solid rgba(220, 38, 38, 0.1);
+}
+
+/* 🎨 Encabezado del formulario */
+.form-header {
+  background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-500) 100%);
+  padding: 25px;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.1);
+}
+
+.titulo-form {
+  font-weight: 600;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  color: white;
+}
+
+.titulo-form i {
+  font-size: 32px;
+}
+
+/* 📝 Formulario */
+.formulario-agente {
+  background: #ffffff;
+  border-radius: 0 0 12px 12px;
+  padding: 35px 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 🔤 Campos de entrada */
+.input-field {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-field input[type="text"],
+.input-field input[type="email"],
+.input-field input[type="tel"] {
+  border: none;
+  border-bottom: 2px solid #e0e0e0;
+  border-radius: 0;
+  box-shadow: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  padding: 8px 5px 8px 45px !important;
+  height: 3rem;
+  background: transparent;
+}
+
+.input-field input:focus {
+  border-bottom: 2px solid #1565c0 !important;
+  box-shadow: 0 1px 0 0 #1565c0 !important;
+  background: transparent;
+}
+
+.input-field label {
+  color: #757575;
+  font-weight: 400;
+  left: 45px !important;
+  font-size: 1rem;
+}
+
+.input-field label.active {
+  color: #1565c0;
+  font-size: 0.85rem;
+  transform: translateY(-140%);
+}
+
+/* 🎯 Iconos prefijos */
+.input-field .prefix {
+  position: absolute;
+  color: #1565c0;
+  font-size: 24px;
+  top: 0.8rem;
+  left: 0;
+  transition: color 0.3s ease;
+}
+
+.input-field .prefix.active {
+  color: #0d47a1;
+}
+
+/* 📋 Select personalizado */
+.input-field {
+  position: relative;
+}
+
+.prefix-select {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1565c0;
+  font-size: 24px;
+  z-index: 1;
+}
+
+.input-field label.active {
+  color: #1565c0;
+  font-size: 0.85rem;
+  top: -20px;
+  left: 0 !important;
+}
+
+.select-custom {
+  border: 2px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  padding: 12px 15px 12px 45px !important;
+  font-size: 1rem !important;
+  height: 3rem !important;
+  background-color: #fafafa !important;
+  transition: all 0.3s ease !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+.select-custom:focus {
+  border-color: #1565c0 !important;
+  background-color: #fff !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.1) !important;
+}
+
+/* ⚠️ Mensajes de error */
+.helper-text {
+  font-size: 0.85rem;
+  margin-top: 5px;
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+/* 🔴 Error global */
+.mensaje-error-global {
+  background: #ffebee;
+  color: #c62828;
+  border-left: 4px solid #f44336;
+  border-radius: 8px;
+  margin: 20px 0;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: shake 0.3s ease;
+  font-weight: 500;
+}
+
+.mensaje-error-global i {
+  font-size: 24px;
+}
+
+/* 🎚️ Switch mejorado */
+.switch-container {
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+  border-radius: 10px;
+  margin-top: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #424242;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+
+.switch-label i {
+  color: #1565c0;
+  font-size: 24px;
+}
+
+.switch {
+  margin-bottom: 0;
+}
+
+.switch label {
+  color: #424242;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.switch label input[type=checkbox]:checked + .lever {
+  background-color: rgba(33, 41, 116, 0.5);
+}
+
+.switch label input[type=checkbox]:checked + .lever:after {
+  background-color: #2f137c;
+}
+
+.switch label .lever {
+  background-color: rgba(0, 0, 0, 0.26);
+  margin: 0 16px;
+  width: 40px;
+  height: 20px;
+}
+
+.switch label .lever:after {
+  background-color: #fafafa;
+  width: 24px;
+  height: 24px;
+  top: -2px;
+  left: -2px;
+}
+
+.switch label input[type=checkbox]:checked + .lever:after {
+  left: 18px;
+}
+
+/* 🔘 Botones de acción */
+.botones-form {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 2px solid #f0f0f0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.botones-form button {
+  border-radius: 10px;
+  font-weight: 600;
+  text-transform: none;
+  padding: 0 35px;
+  height: 50px;
+  font-size: 1rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-cancelar {
+  background-color: #9e9e9e !important;
+}
+
+.btn-cancelar:hover {
+  background-color: #757575 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-guardar:hover {
+  background-color: #0d47a1 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(21, 101, 192, 0.4);
+}
+
+.botones-form button:disabled {
+  background-color: #e0e0e0 !important;
+  color: #9e9e9e !important;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 0.6;
+}
+
+.botones-form button i {
+  font-size: 22px;
+}
+
+/* 🎨 Animaciones */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+/* 📱 Responsive */
+@media only screen and (max-width: 768px) {
+  .form-agente-container {
+    margin: 10px;
+  }
+
+  .formulario-agente {
+    padding: 25px 20px;
+  }
+
+  .titulo-form {
+    font-size: 1.5rem;
+  }
+
+  .botones-form {
+    flex-direction: column;
+  }
+
+  .botones-form button {
+    width: 100%;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .form-header {
+    padding: 20px 15px;
+  }
+
+  .titulo-form {
+    font-size: 1.4rem;
+  }
+
+  .titulo-form i {
+    font-size: 28px;
+  }
+
+  .input-field input {
+    font-size: 0.95rem;
+  }
+}
+/* ✅ Forzar texto negro en los inputs */
+.input-field input[type="text"],
+.input-field input[type="email"],
+.input-field input[type="password"],
+.input-field input[type="number"],
+.input-field input[type="tel"],
+.input-field input[type="url"] {
+  color: #000 !important;   /* texto escrito en negro */
+}
+
+/* ✅ Placeholder también visible */
+.input-field input::placeholder {
+  color: #555 !important;   /* gris oscuro, cámbialo a #000 si lo quieres negro */
+  opacity: 1 !important;
+}

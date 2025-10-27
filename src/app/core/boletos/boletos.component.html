@@ -1,0 +1,92 @@
+<div class="page">
+  <h2>Boletos</h2>
+
+  @if (currentUser()?.role === 'admin') {
+    <section class="form-card card">
+      <h3>Crear boleto</h3>
+      
+      <div class="debug-info" style="margin-bottom: 1rem; font-size: 0.8em; color: #666;">
+        Estado: {{ cargando ? 'Cargando...' : (error ? 'Error' : 'Listo') }}
+        Salones cargados: {{ salones.length }}
+      </div>
+
+      <div class="form-group">
+        <label>
+          Nombre del salón
+          <input type="text" [(ngModel)]="nuevo.salonNombre" class="form-control" placeholder="Ingrese el nombre del salón" />
+        </label>
+        <div class="info-text" *ngIf="salones.length">Salones registrados: {{ salones.length }} (si escribe un nombre existente, se asociará automáticamente)</div>
+      </div>
+        
+        @if (cargando) {
+          <div class="loading-text">Cargando salones...</div>
+        }
+        @if (error) {
+          <div class="error-text">{{ error }}</div>
+        }
+        @if (!cargando && !error && salones.length === 0) {
+          <div class="info-text">No hay salones disponibles</div>
+        }
+
+      @if (nuevo.salonNombre) {
+        <div class="form-group">
+          <label>
+            Publicidad (opcional)
+            <select [(ngModel)]="nuevo.publicidadId">
+              <option [ngValue]="''">-- ninguno --</option>
+              @for (a of anunciosParaSalonIdentificador(nuevo.salonNombre); track a.id) {
+                <option [ngValue]="a.id">{{ a.titulo }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      }
+
+      <div class="form-group">
+        <label>
+          Precio
+          <input type="number" [(ngModel)]="nuevo.precio" />
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label>
+          Fecha
+          <input type="date" [(ngModel)]="nuevo.fecha" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" (click)="guardarBoleto()">Crear boleto y generar QR</button>
+      </div>
+
+      @if (qrUrl) {
+        <div class="qr">
+          <h4>QR generado</h4>
+          <img [src]="qrUrl" alt="QR" />
+        </div>
+      }
+    </section>
+  }
+
+  <section class="list-boletos">
+    <h3>Boletos existentes</h3>
+    @for (b of boletosResource.value()?.data ?? []; track b.id) {
+      <div class="card small">
+        <div class="card-body">
+          <strong>{{ b.precio }} </strong>
+          <div>Salón: {{ b.salonNombre }}</div>
+          <div>{{ b.fecha | slice:0:10 }}</div>
+          <div class="actions">
+            @if (currentUser()?.role === 'admin') {
+              <button class="btn" (click)="simularVenta(b)">Simular venta</button>
+            }
+            @if (currentUser()?.role === 'client') {
+              <button class="btn primary" (click)="comprarBoleto(b)">Comprar</button>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </section>
+</div>

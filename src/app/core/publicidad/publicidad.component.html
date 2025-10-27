@@ -1,0 +1,72 @@
+<div class="page">
+  <h2>Publicidad por Salón</h2>
+
+  <section class="salones-list">
+    <h3>Salones</h3>
+    <div class="list">
+      <div class="card small" *ngFor="let s of salonesResource.value()?.data ?? []">
+        <div class="card-body">
+          <h4>{{ s.nombre }}</h4>
+          <p>{{ s.ubicacion }}</p>
+          <button *ngIf="currentUser()?.role === 'admin'" class="btn primary" (click)="seleccionarSalon(s)">
+            <i class="material-icons">add_circle</i>
+            Añadir publicidad
+          </button>
+
+          <div *ngIf="(anunciosParaSalon(s.id) || []).length" class="anuncios-list">
+            <h5>Anuncios</h5>
+            <div *ngFor="let a of anunciosParaSalon(s.id)" class="anuncio">
+              <img *ngIf="a.imagen" [src]="a.imagen" [alt]="a.titulo" class="anuncio-img" />
+              <div class="anuncio-content">
+                <strong>{{ a.titulo }}</strong>
+                <div class="desc">{{ a.descripcion }}</div>
+                <div class="fecha">
+                  <i class="material-icons">event</i>
+                  {{ a.fecha | slice:0:10 }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @if(selectedSalon) {
+    <section class="form-card card">
+      <div class="form-header">
+        <h3>Añadir publicidad</h3>
+        <p>Salón: {{ selectedSalon.nombre }}</p>
+      </div>
+
+      <div class="form-body">
+        <label class="form-group">
+          <span class="label-text">Título</span>
+          <input class="form-control" [(ngModel)]="nuevo.titulo" placeholder="Título del anuncio" required />
+        </label>
+
+        <label class="form-group">
+          <span class="label-text">Descripción</span>
+          <textarea class="form-control" [(ngModel)]="nuevo.descripcion" rows="4" placeholder="Describe el evento o promoción"></textarea>
+        </label>
+
+        <label class="form-group">
+          <span class="label-text">Imagen (URL)</span>
+          <input class="form-control" [(ngModel)]="nuevo.imagen" placeholder="https://ejemplo.com/imagen.jpg" />
+        </label>
+
+        <label class="form-group">
+          <span class="label-text">Fecha</span>
+          <input class="form-control" type="date" [(ngModel)]="nuevo.fecha" />
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn primary" (click)="guardarPublicidad()">
+          <i class="material-icons">save</i> Guardar publicidad
+        </button>
+        <button class="btn" (click)="selectedSalon = null">Cancelar</button>
+      </div>
+    </section>
+  }
+</div>

@@ -1,0 +1,136 @@
+<div class="container agentes-container">
+  <h2 class="center-align titulo-gestion">Gestión de Agentes</h2>
+  
+  @if(error()){
+    <div class="card-panel red lighten-2 white-text z-depth-2 mensaje-error">
+      <i class="material-icons left">error_outline</i>
+      {{error()}}
+    </div>
+  }
+
+  <!-- 🔍 Barra de búsqueda -->
+  <div class="row valign-wrapper barra-busqueda">
+    <div class="input-field col s9 m10">
+      <input
+        type="text"
+        [value]="terminoTemporal()"
+        (input)="terminoTemporal.set($event.target.value)"
+        id="busqueda"
+        class="validate"
+        placeholder="Buscar agente..."
+      />
+    </div>
+    <div class="col s3 m2">
+      <button class="btn green waves-effect waves-light boton-buscar" (click)="buscar()">
+        <i class="material-icons">search</i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ➕ Botón de nuevo agente -->
+  <div class="center-align" style="margin-bottom: 30px;">
+    <button class="btn-large blue darken-2 waves-effect waves-light" (click)="onAdd()">
+      <i class="material-icons left">add_circle</i>
+      Nuevo Agente
+    </button>
+  </div>
+
+  <!-- 🧾 Tarjetas de agentes -->
+  <div class="row">
+    @for (agente of agentesFiltrados(); track agente.id) {
+      <div class="col s12 m6 l6">
+        <div class="card card-agente z-depth-2 hoverable">
+          <div class="card-content">
+            <span class="card-title nombre-agente">
+              {{ agente.nombre }} {{ agente.apellido }}
+            </span>
+            <p>
+              <i class="material-icons icono">email</i>
+              {{ agente.email }}
+            </p>
+            <p>
+              <i class="material-icons icono">phone</i>
+              {{ agente.telefono }}
+            </p>
+            <p>
+              <i class="material-icons icono">badge</i>
+              {{ agente.rol }}
+            </p>
+            <div class="estado-agente">
+              <span class="new badge" [class.green]="agente.activo" [class.red]="!agente.activo" data-badge-caption="">
+                {{ agente.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+            </div>
+          </div>
+          <div class="card-action acciones-card">
+            <button class="btn yellow darken-2 btn-editar waves-effect" (click)="onEditar(agente)">
+              <i class="material-icons left">edit</i>
+            </button>
+            <button class="btn red btn-eliminar waves-effect" (click)="onEliminar(agente.id!)">
+              <i class="material-icons left">delete</i>
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- 📊 Paginador -->
+  <div class="row center-align paginador-container">
+    <ul class="pagination">
+      <li [class.disabled]="esPrimeraPagina()" class="waves-effect">
+        <a (click)="irAPagina(paginaActual() - 1)">
+          <i class="material-icons">chevron_left</i>
+        </a>
+      </li>
+
+      @for(i of paginas(); track i){
+        <li [class.active]="i === paginaActual()" class="waves-effect">
+          <a (click)="irAPagina(i)">{{ i }}</a>
+        </li>
+      }
+
+      <li [class.disabled]="esUltimaPagina()" class="waves-effect">
+        <a (click)="irAPagina(paginaActual() + 1)">
+          <i class="material-icons">chevron_right</i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Modal para formulario y diálogo -->
+@if(modal()){
+  <div class="modal-overlay active">
+    <div class="modal-container z-depth-3 white">
+      <div class="modal-header blue darken-2 white-text">
+        <h5 class="modal-titulo">{{ formVisible ? 'Formulario de Agente' : 'Confirmar acción' }}</h5>
+        <button class="modal-close btn-flat white-text" (click)="onClose()">
+          <i class="material-icons">close</i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        @if(formVisible){
+          <app-form-agente
+            [item]="itemSelect()"
+            [path]="path"
+            (cerrar)="onClose()"
+          />
+        }
+        @if(dialogVisible){
+          <app-dialog
+            [texto]="'¿Está seguro de eliminar este agente?'"
+            (confirm)="confirmacion($event)"
+          />
+        }
+      </div>
+      <div class="modal-footer">
+        <button class="btn grey lighten-1 waves-effect" (click)="onClose()">Cancelar</button>
+        @if(dialogVisible){
+          <button class="btn red waves-effect" (click)="confirmacion(true)">Eliminar</button>
+        }
+      </div>
+    </div>
+  </div>
+}

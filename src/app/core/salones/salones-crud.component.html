@@ -1,0 +1,141 @@
+<div class="container salones-container">
+  <h2 class="center-align titulo-gestion">Gestión de Salones</h2>
+
+  @if(error()){
+    <div class="card-panel red lighten-2 white-text z-depth-3 mensaje-error">
+      <i class="material-icons left">error_outline</i>
+      {{error()}}
+    </div>
+  }
+
+  <!-- 🔍 Barra de búsqueda -->
+  <div class="row valign-wrapper barra-busqueda z-depth-1">
+    <div class="input-field col s10">
+      <input
+        type="text"
+        [ngModel]="terminoTemporal()"
+        (ngModelChange)="terminoTemporal.set($event)"
+        id="busqueda"
+        class="validate"
+        placeholder="Buscar salón por nombre o ubicación..."
+      />
+    </div>
+    <div class="col s2 right-align">
+      <button class="btn green waves-effect waves-light boton-buscar" (click)="buscar()">
+        <i class="material-icons left">search</i>Buscar
+      </button>
+    </div>
+  </div>
+
+  <!-- ➕ Botón de nuevo salón -->
+  <div class="center-align" style="margin: 30px 0;">
+    <button class="btn-large blue darken-2 waves-effect waves-light z-depth-3" (click)="onAdd()">
+      <i class="material-icons left">meeting_room</i>Nuevo Salón
+    </button>
+  </div>
+
+  <!-- 🧾 Tarjetas de salones -->
+  <div class="row">
+    @let items = salonesFiltrados();
+    @for (salon of items; track salon.id) {
+      <div class="col s12 m6 l4">
+        <div class="card z-depth-3 hoverable card-salon">
+          <div class="card-content">
+            <span class="card-title nombre-salon">
+              <i class="material-icons left icono-tipo">meeting_room</i>
+              {{ salon.nombre }}
+            </span>
+            <p><i class="material-icons left icono">people</i><strong>Capacidad:</strong> {{ salon.capacidad }} personas</p>
+            <p><i class="material-icons left icono">attach_money</i><strong>Precio:</strong> {{ salon.precio | currency }}</p>
+            <!-- Área eliminada del diseño -->
+            <p><i class="material-icons left icono">place</i><strong>Ubicación:</strong> {{ salon.ubicacion }}</p>
+            <p class="estado-salon">
+              <span class="new badge" 
+                [class.green]="salon.disponible" 
+                [class.red]="!salon.disponible" 
+                data-badge-caption="">
+                {{ salon.disponible ? 'Disponible' : 'Ocupado' }}
+              </span>
+            </p>
+          </div>
+          <div class="card-action center-align acciones-card">
+            <button
+              class="btn-floating btn-small yellow darken-2 tooltipped"
+              data-tooltip="Editar"
+              (click)="onEditar(salon)"
+            >
+              <i class="material-icons">edit</i>
+            </button>
+            <button
+              class="btn-floating btn-small red tooltipped"
+              data-tooltip="Eliminar"
+              (click)="onEliminar(salon.id!)"
+            >
+              <i class="material-icons">delete</i>
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- 📊 Paginador -->
+  <div class="row center-align paginador-container">
+    <ul class="pagination z-depth-1">
+      <li [class.disabled]="esPrimeraPagina()" class="waves-effect">
+        <a (click)="irAPagina(paginaActual() - 1)">
+          <i class="material-icons">chevron_left</i>
+        </a>
+      </li>
+
+      @for(i of paginas(); track i){
+        <li [class.active]="i === paginaActual()" class="waves-effect">
+          <a (click)="irAPagina(i)">{{ i }}</a>
+        </li>
+      }
+
+      <li [class.disabled]="esUltimaPagina()" class="waves-effect">
+        <a (click)="irAPagina(paginaActual() + 1)">
+          <i class="material-icons">chevron_right</i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- 📦 Modal mejorado -->
+@if(modal()){
+  <div class="modal-overlay active">
+    <div class="modal-container z-depth-4 white">
+      <div class="modal-header blue darken-2 white-text">
+        <span class="modal-titulo">{{ formVisible ? 'Formulario de Salón' : 'Confirmación' }}</span>
+        <button class="modal-close" (click)="onClose()">
+          <i class="material-icons white-text">close</i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        @if(formVisible){
+          <app-form-salon
+            [item]="itemSelect()"
+            [path]="path"
+            (cerrar)="onClose()"
+          />
+        }
+        @if(dialogVisible){
+          <app-dialog
+            [texto]="'¿Está seguro de eliminar este salón?'"
+            (confirm)="confirmacion($event)"
+          />
+        }
+      </div>
+
+      <div class="modal-footer right-align">
+        <button class="btn grey lighten-1 waves-effect" (click)="onClose()">Cancelar</button>
+        @if(dialogVisible){
+          <button class="btn red waves-effect" (click)="confirmacion(true)">Eliminar</button>
+        }
+      </div>
+    </div>
+  </div>
+}

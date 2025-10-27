@@ -1,0 +1,105 @@
+<div class="form-agente-container card form-card">
+  <div class="form-header blue darken-2 white-text">
+    <h5 class="titulo-form">
+      <i class="material-icons">{{ editando() ? 'edit' : 'person_add' }}</i>
+      {{ editando() ? 'Editar Agente' : 'Nuevo Agente' }}
+    </h5>
+  </div>
+
+  <form [formGroup]="datosFormGroup" (ngSubmit)="guardar()" class="formulario-agente">
+    <div class="row">
+      <div class="input-field col s12 m6">
+        <i class="material-icons prefix">person</i>
+        <input type="text" formControlName="nombre" id="nombre" class="validate" />
+        <label for="nombre">Nombre</label>
+        @if (hasError('nombre')) {
+          <span class="helper-text red-text">{{ getErrorMessage('nombre') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <i class="material-icons prefix">person_outline</i>
+        <input type="text" formControlName="apellido" id="apellido" class="validate" />
+        <label for="apellido">Apellido</label>
+        @if (hasError('apellido')) {
+          <span class="helper-text red-text">{{ getErrorMessage('apellido') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <i class="material-icons prefix">email</i>
+        <input type="email" formControlName="email" id="email" class="validate" />
+        <label for="email">Correo Electrónico</label>
+        @if (hasError('email')) {
+          <span class="helper-text red-text">{{ getErrorMessage('email') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <i class="material-icons prefix">phone</i>
+        <input type="tel" formControlName="telefono" id="telefono" class="validate" />
+        <label for="telefono">Teléfono</label>
+        @if (hasError('telefono')) {
+          <span class="helper-text red-text">{{ getErrorMessage('telefono') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <label for="rol" class="active">Rol</label>
+        <select formControlName="rol" id="rol" class="browser-default select-custom">
+          <option value="" disabled selected>Selecciona un rol</option>
+          <option value="administrador">Administrador</option>
+          <option value="vendedor">Vendedor</option>
+          <option value="supervisor">Supervisor</option>
+        </select>
+        <i class="material-icons prefix-select">badge</i>
+        @if (hasError('rol')) {
+          <span class="helper-text red-text">{{ getErrorMessage('rol') }}</span>
+        }
+      </div>
+
+      <div class="col s12 m6">
+        <div class="switch-container">
+          <label class="switch-label">
+            <i class="material-icons">power_settings_new</i>
+            Estado del Agente
+          </label>
+          <div class="switch">
+            <label>
+              Inactivo
+              <input type="checkbox" formControlName="activo" />
+              <span class="lever"></span>
+              Activo
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="mensaje-error-global">
+        <i class="material-icons">error_outline</i>
+        <span>{{ error() }}</span>
+      </div>
+    }
+
+    <div class="botones-form">
+      <button 
+        type="button" 
+        (click)="cerrar.emit(false)" 
+        class="btn-large grey lighten-1 waves-effect waves-light btn-cancelar"
+      >
+        <i class="material-icons left">close</i>
+        Cancelar
+      </button>
+      <button 
+        type="submit" 
+        [disabled]="datosFormGroup.invalid"
+        class="btn-large blue darken-2 waves-effect waves-light btn-guardar"
+      >
+        <i class="material-icons left">{{ editando() ? 'save' : 'add_circle' }}</i>
+        {{ editando() ? 'Actualizar' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,4 @@
+:host { display:block; padding:1rem }
+.inventory { margin: .5rem 0 }
+.actions { margin-top: .5rem }
+.form-card input { width:100%; padding:.4rem; border-radius:4px }

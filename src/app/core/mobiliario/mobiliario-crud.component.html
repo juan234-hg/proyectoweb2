@@ -1,0 +1,180 @@
+<div class="container mobiliario-container">
+  <h2 class="center-align titulo-gestion">Gestión de Muebles</h2>
+  <div class="devoluciones-summary" style="text-align:center; margin-bottom:12px;">
+    <small>Devoluciones registradas — Mesas: {{ devolucionesTotales().mesas }} | Sillas: {{ devolucionesTotales().sillas }}</small>
+  </div>
+
+  @if(error()){
+    <div class="card-panel red lighten-2 white-text z-depth-3 mensaje-error">
+      <i class="material-icons left">error_outline</i>
+      {{error()}}
+    </div>
+  }
+
+  <!-- 🔍 Barra de búsqueda y filtros -->
+  <div class="row valign-wrapper barra-busqueda z-depth-1">
+    <div class="input-field col s12 m3">
+      <select
+        [ngModel]="tipoSeleccionado()"
+        (ngModelChange)="tipoSeleccionado.set($event)"
+        class="browser-default"
+      >
+        <option value="">Todos los tipos</option>
+        <option value="mesa">Mesas</option>
+        <option value="silla">Sillas</option>
+      </select>
+    </div>
+    <div class="input-field col s12 m6">
+      <input
+        type="text"
+        [ngModel]="terminoTemporal()"
+        (ngModelChange)="terminoTemporal.set($event)"
+        id="busqueda"
+        class="validate"
+  placeholder="Buscar muebles por código, color o material..."
+      />
+    </div>
+    <div class="col s12 m3">
+      <button class="btn green waves-effect waves-light boton-buscar" (click)="buscar()">
+        <i class="material-icons left">search</i>
+        Buscar
+      </button>
+    </div>
+  </div>
+
+  <!-- ➕ Botón de nuevo mobiliario -->
+    <div class="center-align" style="margin: 30px 0;">
+    <button class="btn-large blue darken-2 waves-effect waves-light z-depth-3" (click)="onAdd()">
+      <i class="material-icons left">add_circle</i>
+      Nuevo Mueble
+    </button>
+  </div>
+
+  <!-- 🧾 Tarjetas de mobiliario -->
+  <div class="row">
+    @let items = mobiliarioFiltrado();
+    @for (item of items; track item.id) {
+      <div class="col s12 m6 l6">
+        <div class="card card-mobiliario z-depth-3 hoverable">
+          <div class="card-content">
+            <span class="card-title nombre-mobiliario">
+              <i class="material-icons icono-tipo">
+                {{ item.tipo === 'mesa' ? 'table_restaurant' : 'chair' }}
+              </i>
+              {{ item.codigo }}
+            </span>
+            <div class="tipo-badge">
+              <span class="new badge badge-tipo" [class.badge-mesa]="item.tipo === 'mesa'" [class.badge-silla]="item.tipo === 'silla'" data-badge-caption="">
+                {{ item.tipo | titlecase }}
+              </span>
+            </div>
+            <p>
+              <i class="material-icons icono">palette</i>
+              <strong>Color:</strong> {{ item.color }}
+            </p>
+            <p>
+              <i class="material-icons icono">category</i>
+              <strong>Material:</strong> {{ item.material }}
+            </p>
+            <p>
+              <i class="material-icons icono">inventory_2</i>
+              <strong>Cantidad:</strong> {{ item.cantidad }}
+            </p>
+            @if(item.tipo === 'mesa'){
+              <p>
+                <i class="material-icons icono">people</i>
+                <strong>Capacidad:</strong> {{ item.capacidad }} personas
+              </p>
+            }
+            <div class="estado-mobiliario">
+              <span class="new badge" 
+                [class.green]="item.estado === 'disponible'" 
+                [class.red]="item.estado === 'mantenimiento'" 
+                data-badge-caption="">
+              </span>
+            </div>
+          </div>
+          <div class="card-action acciones-card">
+            <button class="btn yellow darken-2 btn-editar waves-effect" (click)="onEditar(item)">
+              <i class="material-icons left">edit</i>
+              Editar
+            </button>
+            <button class="btn red btn-eliminar waves-effect" (click)="onEliminar(item.id!)">
+              <i class="material-icons left">delete</i>
+              Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="col s12">
+        <div class="card z-depth-2">
+          <div class="card-content center-align mensaje-vacio">
+            <i class="material-icons">inbox</i>
+            <p>No hay registros para mostrar</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- 📊 Paginador -->
+  <div class="row center-align paginador-container">
+    <ul class="pagination z-depth-1">
+      <li [class.disabled]="esPrimeraPagina()" class="waves-effect">
+        <a (click)="irAPagina(paginaActual() - 1)">
+          <i class="material-icons">chevron_left</i>
+        </a>
+      </li>
+
+      @for(i of paginas(); track i){
+        <li [class.active]="i === paginaActual()" class="waves-effect">
+          <a (click)="irAPagina(i)">{{ i }}</a>
+        </li>
+      }
+
+      <li [class.disabled]="esUltimaPagina()" class="waves-effect">
+        <a (click)="irAPagina(paginaActual() + 1)">
+          <i class="material-icons">chevron_right</i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- 📦 Modal mejorado -->
+@if(modal()){
+  <div class="modal-overlay active">
+    <div class="modal-container z-depth-4 white">
+      <div class="modal-header blue darken-2 white-text">
+  <h5 class="modal-titulo">{{ formVisible ? 'Formulario de Mueble' : 'Confirmación' }}</h5>
+        <button class="modal-close btn-flat white-text" (click)="onClose()">
+          <i class="material-icons">close</i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        @if(formVisible){
+          <app-form-mobiliario
+            [item]="itemSelect()!"
+            [path]="path()"
+            (cerrar)="onClose()"
+          />
+        }
+        @if(dialogVisible){
+          <app-dialog
+            [texto]="'¿Está seguro de eliminar este mueble?'"
+            (confirm)="confirmacion($event)"
+          />
+        }
+      </div>
+
+      <div class="modal-footer right-align">
+        <button class="btn grey lighten-1 waves-effect" (click)="onClose()">Cancelar</button>
+        @if(dialogVisible){
+          <button class="btn red waves-effect" (click)="confirmacion(true)">Eliminar</button>
+        }
+      </div>
+    </div>
+  </div>
+}

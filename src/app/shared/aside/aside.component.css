@@ -1,0 +1,33 @@
+/* Top navigation menu styles (rendered inside nav) */
+.top-navigation { 
+  display:flex; 
+  align-items:center; 
+  gap:12px 
+}
+.top-menu { 
+  display:flex; 
+  gap:6px; 
+  margin:0; 
+  padding:0; 
+  list-style:none; 
+  right:16px;
+}
+.top-menu-link { 
+  display:inline-flex; 
+  align-items:center;
+  gap:8px;
+  color: #fff;
+  padding:8px 12px; 
+  border-radius:10px;
+  transition: all .15s ease;
+  right:16px;
+}
+.top-menu-link:hover{ 
+  background: rgba(255,255,255,0.05); 
+  transform: translateY(-3px);
+  right:16px;
+}
+
+
+/* Small screens: collapse spacing */
+@media (max-width:600px){ .top-menu-link{ padding:8px 10px; font-size:0.95rem } }

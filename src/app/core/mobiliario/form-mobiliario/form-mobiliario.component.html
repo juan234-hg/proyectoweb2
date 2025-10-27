@@ -1,0 +1,92 @@
+<div class="form-agente-container card form-card">
+  <div class="form-header">
+    <h5 class="titulo-form">
+      {{ editando() ? 'Editar Mueble' : 'Nuevo Mueble' }}
+    </h5>
+  </div>
+
+  <form [formGroup]="datosFormGroup" (ngSubmit)="guardar()" class="formulario-agente">
+    <div class="row">
+      <!-- Tipo -->
+      <div class="input-field col s12 m6">
+        <select formControlName="tipo" id="tipo" class="browser-default select-custom" (change)="onTipoChange()">
+          <option value="mesa">Mesa</option>
+          <option value="silla">Silla</option>
+        </select>
+        <label for="tipo" class="active">Tipo</label>
+        @if (hasError('tipo')) {
+          <span class="helper-text red-text">{{ getErrorMessage('tipo') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <input type="text" formControlName="codigo" id="codigo" class="input-uniform" />
+        <label for="codigo">Código</label>
+        @if (hasError('codigo')) {
+          <span class="helper-text red-text">{{ getErrorMessage('codigo') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <select formControlName="estado" id="estado" class="browser-default select-custom">
+          <option value="disponible">Disponible</option>
+          <option value="en_uso">En Uso</option>
+          <option value="mantenimiento">Mantenimiento</option>
+        </select>
+        <label for="estado" class="active">Estado</label>
+        @if (hasError('estado')) {
+          <span class="helper-text red-text">{{ getErrorMessage('estado') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <input type="text" formControlName="color" id="color" class="input-uniform" />
+        <label for="color">Color</label>
+        @if (hasError('color')) {
+          <span class="helper-text red-text">{{ getErrorMessage('color') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <input type="text" formControlName="material" id="material" class="input-uniform" />
+        <label for="material">Material</label>
+        @if (hasError('material')) {
+          <span class="helper-text red-text">{{ getErrorMessage('material') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <input type="number" formControlName="cantidad" id="cantidad" min="0" class="input-uniform" />
+        <label for="cantidad">Cantidad</label>
+        @if (hasError('cantidad')) {
+          <span class="helper-text red-text">{{ getErrorMessage('cantidad') }}</span>
+        }
+      </div>
+
+      @if (isMesa()) {
+        <div class="input-field col s12 m6">
+          <input type="number" formControlName="capacidad" id="capacidad" min="1" class="input-uniform" />
+          <label for="capacidad">Capacidad</label>
+          @if (hasError('capacidad')) {
+            <span class="helper-text red-text">{{ getErrorMessage('capacidad') }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    @if (error()) {
+      <div class="mensaje-error-global">
+        {{ error() }}
+      </div>
+    }
+    <div class="botones-form">
+      <button 
+        type="submit"
+        [disabled]="datosFormGroup.invalid || loading()"
+        class="btn blue darken-2 btn-guardar waves-effect"
+      >
+        {{ editando() ? 'Actualizar' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</div>

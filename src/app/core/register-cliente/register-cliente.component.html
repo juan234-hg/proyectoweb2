@@ -1,0 +1,24 @@
+<div class="register-page">
+  <div class="form-card card">
+    <div class="form-header">
+      <h3>Registro Cliente</h3>
+      <p>Crea tu cuenta para comprar boletos</p>
+    </div>
+
+    <div class="form-body">
+      <label class="form-group">
+        <span class="label-text">Correo</span>
+        <input class="form-control" type="email" [(ngModel)]="model.email" />
+      </label>
+
+      <label class="form-group">
+        <span class="label-text">Contraseña</span>
+        <input class="form-control" type="password" [(ngModel)]="model.password" />
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn primary wide" (click)="submit()" [disabled]="loading">Crear cuenta</button>
+    </div>
+  </div>
+</div>

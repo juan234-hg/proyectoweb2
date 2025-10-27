@@ -1,0 +1,5 @@
+:host { display:block; padding:1rem }
+.filters { display:flex; gap:1rem; align-items:center }
+.stats { margin-top:1rem; display:flex; gap:1rem }
+.ventas-list { margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap }
+.card.small { width:220px }

@@ -1,0 +1,192 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* -----------------------------
+	 Tema global / variables
+	 ----------------------------- */
+:root{
+	--bg: #1a0505;            /* fondo general oscuro rojizo */
+	--surface: #ffffff;       /* tarjetas y formularios */
+	--muted: #6b7280;        /* texto secundario */
+	--primary-600: #dc2626;  /* rojo principal */
+	--primary-500: #ef4444;  /* rojo secundario */
+	--accent-500: #f59e0b;   /* naranja acento */
+	--danger-500: #991b1b;   /* rojo oscuro */
+	--glass: rgba(255,255,255,0.08);
+	--radius-lg: 12px;
+}
+
+/* Reset y base moderna */
+html,body{
+	height:100%;
+    background: url('https://www.inolvidables15.com/assets/images/2087_18960fotoalgr.jpg');
+	margin:0;
+	font-family: Inter, "Roboto", "Helvetica Neue", Arial, sans-serif;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	color: #111827;
+	
+}
+
+/* -----------------------------
+	 Navbar / top bar animation
+	 ----------------------------- */
+.nav-wrapper{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	padding: 0 18px;
+	position:relative;
+	overflow:hidden;
+	min-height:64px;
+}
+.nav-wrapper::after{
+	content:"";
+	position:absolute;
+	left:-30%;
+	top:0;
+	height:4px;
+	width:36%;
+	background: linear-gradient(90deg, rgba(255,255,255,0.25), rgba(255,255,255,0.6));
+	transform: skewX(-18deg);
+	animation: slideBar 1.6s ease-in-out forwards;
+}
+@keyframes slideBar{ to{ left:110%; } }
+
+/* Barra de menú superior */
+.top-aside{ 
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, var(--primary-600), var(--primary-500));
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 10px rgba(220, 38, 38, 0.2);
+}
+
+.top-menu{ 
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.top-menu-link{ 
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    background: transparent;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.top-menu-link:hover{ 
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+} 
+
+/* -----------------------------
+	 Iconos (Material Icons) modernizados
+	 ----------------------------- */
+.material-icons, .material-icons-outlined {
+	font-size:20px; line-height:1; vertical-align:middle; display:inline-block;
+	color: var(--primary-600);
+	background: linear-gradient(135deg, rgba(124,77,255,0.12), rgba(0,184,148,0.06));
+	padding:6px; border-radius:8px; box-shadow: 0 4px 18px rgba(12,13,16,0.06);
+}
+
+/* small icon variant */
+.icon-small { font-size:16px; padding:6px; }
+
+/* -----------------------------
+	 Botones modernos
+	 ----------------------------- */
+.btn { 
+	border: none; cursor: pointer; color: #fff; display:inline-flex; align-items:center; gap:8px; justify-content:center;
+	padding: 10px 14px; font-weight:600; border-radius:10px; transition: transform .14s ease, box-shadow .14s ease;
+	background: linear-gradient(90deg, var(--primary-600), var(--primary-500)); box-shadow: 0 8px 24px rgba(108,92,231,0.18);
+}
+.btn:hover{ transform: translateY(-3px); box-shadow: 0 14px 36px rgba(108,92,231,0.22); }
+.btn.ghost{ background: transparent; color: var(--primary-600); box-shadow:none; border:1px solid rgba(16,24,40,0.06); }
+.btn.small{ padding:6px 8px; font-size:0.9rem; }
+.btn.round { border-radius:999px; }
+
+/* Danger / success variants */
+.btn-danger{ background: linear-gradient(90deg, #ff7a7a, #ff6b6b); }
+.btn-success{ background: linear-gradient(90deg, #34d399, #10b981); }
+
+/* -----------------------------
+	 Tarjetas y formularios (aplicar en todos)
+	 ----------------------------- */
+.form-card{ 
+    max-width:900px; 
+    width:100%; 
+    margin:0 auto; 
+    background: linear-gradient(145deg, #ffffff 0%, #fef2f2 100%);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(220, 38, 38, 0.1);
+    box-shadow: 
+        0 20px 40px rgba(220, 38, 38, 0.08),
+        0 0 0 1px rgba(220, 38, 38, 0.05);
+}
+.card{ 
+    background: linear-gradient(145deg, #ffffff 0%, #fef2f2 100%);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(220, 38, 38, 0.1);
+    box-shadow: 
+        0 10px 30px rgba(220, 38, 38, 0.08),
+        0 0 0 1px rgba(220, 38, 38, 0.05);
+}
+.content-card{ 
+    background: linear-gradient(165deg, #ffffff 0%, #fff5f5 100%);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(220, 38, 38, 0.1);
+    box-shadow: 
+        0 20px 40px rgba(220, 38, 38, 0.06),
+        0 0 0 1px rgba(220, 38, 38, 0.05);
+}
+
+/* Inputs modernos (aplicar a los formularios existentes) */
+input, textarea, select { font-family: inherit; font-size: 1rem; color: #111827; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea{
+	width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(16,24,40,0.06); background: #fbfbfd; transition: box-shadow .15s ease, border-color .15s ease;
+}
+input:focus, textarea:focus, select:focus{ outline:none; border-color: var(--primary-600); box-shadow: 0 8px 30px rgba(108,92,231,0.08); }
+
+/* Floating labels (if templates use labels, keep current behavior but modernize) */
+label { color: var(--muted); font-size:0.95rem; }
+.input-field { position: relative; }
+.input-field .prefix { position:absolute; left:12px; top:50%; transform:translateY(-50%); color: var(--primary-600); }
+.input-field input{ padding-left:44px; }
+
+/* Helper text and errors */
+.helper-text{ color: var(--danger-500); font-size:0.85rem; margin-top:6px; }
+
+/* Form buttons container */
+.botones-form{ display:flex; gap:12px; justify-content:center; margin-top:22px; }
+
+/* Modals */
+.modal-overlay.active{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(6,7,12,0.5); z-index:2000; }
+.modal-container{ width:95%; max-width:760px; border-radius:12px; overflow:hidden; }
+.modal-header{ background: linear-gradient(90deg,var(--primary-600),var(--primary-500)); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
+.modal-body{ padding:18px; background:var(--surface); }
+.modal-footer{ padding:14px 18px; background: #fafafa; display:flex; justify-content:flex-end; gap:10px; }
+
+/* small responsive tweaks */
+@media (max-width: 600px){ .nav-wrapper{ padding: 0 12px; } .form-card{ padding:16px; margin:10px; } }
+
+/* Utility */
+.center-align{ text-align:center; }

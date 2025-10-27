@@ -1,0 +1,10 @@
+<nav class="top-navigation">
+  <ul class="top-menu">
+    <li class="top-menu-item" *ngFor="let item of menu()">
+      <a [routerLink]="item.url" class="top-menu-link">
+        <i class="material-icons">{{ item.url === '/login-admin' || item.url === '/login-cliente' ? 'person' : item.url === '/logout' ? 'logout' : 'menu' }}</i>
+        <span class="menu-text">{{ item.nombre }}</span>
+      </a>
+    </li>
+  </ul>
+</nav>

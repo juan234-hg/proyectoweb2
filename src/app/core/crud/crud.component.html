@@ -1,0 +1,123 @@
+<div class="container usuarios-container">
+  <h2 class="center-align titulo-gestion">Gestión de Usuarios</h2>
+
+  @if(error()){
+    <div class="card-panel red lighten-2 white-text z-depth-3 mensaje-error">
+      <i class="material-icons left">error_outline</i>
+      {{error()}}
+    </div>
+  }
+
+  <div class="row valign-wrapper barra-busqueda z-depth-1">
+    <div class="input-field col s9 m10">
+      <input
+        type="text"
+        [value]="terminoTemporal()"
+        (input)="terminoTemporal.set($event.target.value)"
+        id="busqueda"
+        class="validate"
+        placeholder="Buscar usuario por nombre o correo..."
+      />
+    </div>
+    <div class="col s3 m2">
+      <button class="btn green waves-effect waves-light boton-buscar" (click)="buscar()">
+        <i class="material-icons">search</i>
+      </button>
+    </div>
+  </div>
+
+  <div class="center-align" style="margin: 30px 0;">
+    <button class="btn-large blue darken-2 waves-effect waves-light z-depth-3" (click)="onAdd()">
+      <i class="material-icons left">person_add</i>
+      Añadir Usuario
+    </button>
+  </div>
+
+  <div class="row">
+    @for(user of usuariosFiltrados(); track user.id){
+      <div class="col s12">
+        <div class="user-card card z-depth-2 hoverable">
+          <div class="user-content">
+            <div class="user-info">
+              <div class="user-name">
+                <i class="material-icons">person</i>
+                <span>{{ user.name }}</span>
+              </div>
+              <div class="user-email">
+                <i class="material-icons">email</i>
+                <span>{{ user.email }}</span>
+              </div>
+            </div>
+            <div class="user-actions">
+              <button class="btn btn-editar waves-effect" (click)="onEditar(user)">
+                <i class="material-icons">edit</i>
+                <span>Editar</span>
+              </button>
+              <button class="btn btn-eliminar waves-effect" (click)="onEliminar(user.id!)">
+                <i class="material-icons">delete</i>
+                <span>Eliminar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="row center-align paginador-container">
+    <ul class="pagination z-depth-1">
+      <li [class.disabled]="esPrimeraPagina()" class="waves-effect">
+        <a (click)="irAPagina(paginaActual() - 1)">
+          <i class="material-icons">chevron_left</i>
+        </a>
+      </li>
+
+      @for(i of paginas(); track i){
+        <li [class.active]="i === paginaActual()" class="waves-effect">
+          <a (click)="irAPagina(i)">{{ i }}</a>
+        </li>
+      }
+
+      <li [class.disabled]="esUltimaPagina()" class="waves-effect">
+        <a (click)="irAPagina(paginaActual() + 1)">
+          <i class="material-icons">chevron_right</i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+@if(modal()){
+  <div class="modal-overlay active">
+    <div class="modal-container z-depth-4 white">
+      <div class="modal-header blue darken-2 white-text">
+        <h5 class="modal-titulo">{{ formVisible ? 'Formulario de Usuario' : 'Confirmación' }}</h5>
+        <button class="modal-close btn-flat white-text" (click)="onClose()">
+          <i class="material-icons">close</i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        @if(formVisible){
+          <app-form-crud 
+            [data]="itemSelect()" 
+            (salir)="onClose()"
+          />
+        }
+        @if(dialogVisible){
+          <app-dialog 
+            [texto]="'¿Está seguro de eliminar este usuario?'" 
+            (confirm)="confirmacion($event)"
+          />
+        }
+      </div>
+
+      <div class="modal-footer right-align">
+        <button class="btn grey lighten-1 waves-effect" (click)="onClose()">Cancelar</button>
+        @if(dialogVisible){
+          <button class="btn red waves-effect" (click)="confirmacion(true)">Eliminar</button>
+        }
+      </div>
+    </div>
+  </div>
+}

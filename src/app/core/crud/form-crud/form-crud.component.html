@@ -1,0 +1,49 @@
+<div class="form-usuario-container card form-card">
+  <div class="form-header blue darken-2 white-text">
+    <h5 class="titulo-form">
+      <i class="material-icons">{{ editando() ? 'edit' : 'person_add' }}</i>
+      {{ editando() ? 'Editar Usuario' : 'Nuevo Usuario' }}
+    </h5>
+  </div>
+
+  <form [formGroup]="datosFormGroup" (submit)="enviar()" class="formulario-usuario">
+    <div class="row">
+      <div class="input-field col s12">
+        <i class="material-icons prefix">person</i>
+        <input type="text" formControlName="name" id="name" class="validate" />
+        <label for="name">Nombre</label>
+        @if(hasError('name')){
+          <span class="helper-text red-text">{{ getErrorMessage('name') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12">
+        <i class="material-icons prefix">email</i>
+        <input type="email" formControlName="email" id="email" class="validate" />
+        <label for="email">Correo Electrónico</label>
+        @if(hasError('email')){
+          <span class="helper-text red-text">{{ getErrorMessage('email') }}</span>
+        }
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="mensaje-error-global">
+        <i class="material-icons">error_outline</i>
+        <span>{{ error() }}</span>
+      </div>
+    }
+
+    <div class="botones-form">
+      <button 
+        type="submit"
+        [disabled]="datosFormGroup.invalid" 
+        (click)="guardar()"
+        class="btn-large blue darken-2 waves-effect waves-light btn-guardar"
+      >
+        <i class="material-icons left">{{ editando() ? 'save' : 'add_circle' }}</i>
+        Guardar
+      </button>
+    </div>
+  </form>
+</div>

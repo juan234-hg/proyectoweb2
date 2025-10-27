@@ -1,0 +1,116 @@
+<div class="form-agente-container card form-card">
+  <div class="form-header">
+    <h5 class="titulo-form">
+      <i class="material-icons">{{ editando() ? 'edit' : 'add_circle' }}</i>
+      {{ editando() ? 'Editar Mantel' : 'Nuevo Mantel' }}
+    </h5>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="formulario-agente">
+    <div class="row">
+      <div class="input-field col s12 m6">
+        <select formControlName="tipo" id="tipo" class="browser-default select-custom">
+          <option value="" disabled>Seleccione tipo</option>
+          @for (t of tiposMantel; track t) {
+            <option [value]="t">{{ t }}</option>
+          }
+        </select>
+        <label for="tipo" class="active">Tipo</label>
+        @if (hasError('tipo')) {
+          <span class="helper-text red-text">{{ getErrorMessage('tipo') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <select formControlName="material" id="material" class="browser-default select-custom">
+          <option value="" disabled>Seleccione material</option>
+          @for (m of materiales; track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select>
+        <label for="material" class="active">Material</label>
+        @if (hasError('material')) {
+          <span class="helper-text red-text">{{ getErrorMessage('material') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12 m6">
+        <select formControlName="color" id="color" class="browser-default select-custom">
+          <option value="" disabled>Seleccione color</option>
+          @for (c of colores; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+        <label for="color" class="active">Color</label>
+        @if (hasError('color')) {
+          <span class="helper-text red-text">{{ getErrorMessage('color') }}</span>
+        }
+      </div>
+
+      <!-- Tamaño -->
+      <div class="input-field col s12 m6">
+        <input type="text" formControlName="tamanio" id="tamanio" class="input-uniform" />
+        <label for="tamanio">Tamaño</label>
+        @if (hasError('tamanio')) {
+          <span class="helper-text red-text">{{ getErrorMessage('tamanio') }}</span>
+        }
+      </div>
+
+      <!-- Cantidad -->
+      <div class="input-field col s12 m6">
+        <input type="number" formControlName="cantidad" id="cantidad" min="1" class="input-uniform" />
+        <label for="cantidad">Cantidad</label>
+        @if (hasError('cantidad')) {
+          <span class="helper-text red-text">{{ getErrorMessage('cantidad') }}</span>
+        }
+      </div>
+
+      <!-- Precio Unitario -->
+      <div class="input-field col s12 m6">
+        <input type="number" formControlName="precioUnitario" id="precioUnitario" min="0" step="0.01" class="input-uniform" />
+        <label for="precioUnitario">Precio Unitario ($)</label>
+        @if (hasError('precioUnitario')) {
+          <span class="helper-text red-text">{{ getErrorMessage('precioUnitario') }}</span>
+        }
+      </div>
+
+      <!-- Estado -->
+      <div class="input-field col s12 m6">
+        <select formControlName="estado" id="estado" class="browser-default select-custom">
+          <option value="disponible">Disponible</option>
+          <option value="no disponible">No disponible</option>
+          <option value="reservado">Reservado</option>
+        </select>
+        <label for="estado" class="active">Estado</label>
+        @if (hasError('estado')) {
+          <span class="helper-text red-text">{{ getErrorMessage('estado') }}</span>
+        }
+      </div>
+
+      <div class="input-field col s12">
+        <textarea formControlName="descripcion" id="descripcion" class="materialize-textarea textarea-uniform"></textarea>
+        <label for="descripcion">Descripción</label>
+        @if (hasError('descripcion')) {
+          <span class="helper-text red-text">{{ getErrorMessage('descripcion') }}</span>
+        }
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="mensaje-error-global">
+        <i class="material-icons">error</i>
+        {{ error() }}
+      </div>
+    }
+    <div class="botones-form">
+      <button type="button" (click)="cerrar.emit()" class="btn btn-cancelar waves-effect">
+        <i class="material-icons">close</i>
+        Cancelar
+      </button>
+      <button type="submit" [disabled]="form.invalid" class="btn blue darken-2 btn-guardar waves-effect">
+        <i class="material-icons">{{ editando() ? 'save' : 'add' }}</i>
+        {{ editando() ? 'Actualizar' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</div>

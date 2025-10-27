@@ -1,0 +1,201 @@
+/* 🌟 Animación general */
+.salones-container {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* 🧭 Título */
+.titulo-gestion {
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #1a237e;
+}
+
+/* 🔍 Barra de búsqueda */
+.barra-busqueda {
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-bottom: 25px;
+}
+.boton-buscar i {
+  vertical-align: middle;
+}
+
+/* 💳 Tarjetas de salones */
+.card-salon {
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  overflow: hidden;
+  min-height: 340px;
+}
+.card-salon:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.nombre-salon {
+  font-weight: 600;
+  color: #0d47a1;
+  display: flex;
+  align-items: center;
+}
+.icono-tipo {
+  font-size: 28px !important;
+  margin-right: 8px;
+  color: #1565c0;
+}
+.card-content p {
+  margin: 8px 0;
+  color: #424242;
+  display: flex;
+  align-items: center;
+}
+.card-content p strong {
+  margin-left: 4px;
+  margin-right: 4px;
+}
+.icono {
+  color: #1565c0;
+  margin-right: 6px;
+  font-size: 20px;
+  min-width: 20px;
+}
+.estado-salon {
+  margin-top: 12px;
+}
+
+/* ⚙️ Acciones de tarjeta */
+.acciones-card button {
+  margin: 0 5px;
+}
+
+/* 📭 Mensaje vacío */
+.mensaje-vacio {
+  padding: 60px 20px !important;
+  color: #9e9e9e;
+}
+.mensaje-vacio i {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 15px;
+  color: #bdbdbd;
+}
+.mensaje-vacio p {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* 📄 Paginador */
+.paginador-container {
+  margin-top: 25px;
+}
+.pagination {
+  border-radius: 8px;
+  background: #fafafa;
+  padding: 5px 10px;
+}
+.pagination li.active a {
+  background-color: #1565c0 !important;
+  color: #fff !important;
+}
+
+/* 🪟 Modal mejorado */
+.modal-overlay.active {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.modal-container {
+  width: 95%;
+  max-width: 600px;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: modalShow 0.3s ease;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+}
+.modal-titulo {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.modal-body {
+  padding: 20px;
+  background: #fff;
+}
+.modal-footer {
+  padding: 15px 20px;
+  background: #f5f5f5;
+  border-top: 1px solid #e0e0e0;
+}
+.modal-footer .btn {
+  margin-left: 8px;
+}
+.modal-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+.modal-close:hover {
+  transform: rotate(90deg);
+}
+
+/* 🔔 Mensajes */
+.mensaje-error {
+  border-radius: 8px;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 🎨 Badges personalizados */
+.new.badge {
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+/* 🔄 Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalShow {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Responsive */
+@media only screen and (max-width: 600px) {
+  .barra-busqueda .col {
+    margin-bottom: 10px;
+  }
+  .boton-buscar {
+    width: 100%;
+  }
+  .card-salon {
+    min-height: auto;
+  }
+}

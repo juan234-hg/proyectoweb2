@@ -1,0 +1,89 @@
+<div class="form-agente-container card form-card">
+  <!-- 🎨 Encabezado del formulario -->
+  <div class="form-header">
+    <h5 class="titulo-form">
+      {{ editando() ? 'Editar' : 'Nuevo' }} Salón
+    </h5>
+  </div>
+
+  <form [formGroup]="datosFormGroup" (ngSubmit)="guardar()" class="formulario-agente">
+    <div class="row">
+      <!-- Nombre -->
+      <div class="input-field col s12 m6">
+        <input type="text" formControlName="nombre" id="nombre" class="input-uniform" />
+        <label for="nombre">Nombre</label>
+        @if (hasError('nombre')) {
+          <span class="helper-text red-text">{{ getErrorMessage('nombre') }}</span>
+        }
+      </div>
+
+      <!-- Capacidad -->
+      <div class="input-field col s12 m6">
+        <input type="number" formControlName="capacidad" id="capacidad" min="1" class="input-uniform" />
+        <label for="capacidad">Capacidad</label>
+        @if (hasError('capacidad')) {
+          <span class="helper-text red-text">{{ getErrorMessage('capacidad') }}</span>
+        }
+      </div>
+
+      <!-- Precio -->
+      <div class="input-field col s12 m6">
+        <input type="number" formControlName="precio" id="precio" min="0" step="0.01" class="input-uniform" />
+        <label for="precio">Precio ($)</label>
+        @if (hasError('precio')) {
+          <span class="helper-text red-text">{{ getErrorMessage('precio') }}</span>
+        }
+      </div>
+
+      <!-- Área -->
+        <!-- Área eliminada según petición del usuario -->
+
+      <!-- Ubicación -->
+      <div class="input-field col s12 m6">
+        <input type="text" formControlName="ubicacion" id="ubicacion" class="input-uniform" />
+        <label for="ubicacion">Ubicación</label>
+        @if (hasError('ubicacion')) {
+          <span class="helper-text red-text">{{ getErrorMessage('ubicacion') }}</span>
+        }
+      </div>
+
+      <!-- Disponibilidad Switch -->
+      <div class="col s12 m6">
+        <div class="switch-container">
+          <div class="switch-label">
+            Disponibilidad
+          </div>
+          <div class="switch">
+            <label>
+              No disponible
+              <input type="checkbox" formControlName="disponible">
+              <span class="lever"></span>
+              Disponible
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔴 Mensaje de error global -->
+    @if (error()) {
+      <div class="mensaje-error-global">
+        {{ error() }}
+      </div>
+    }
+
+    <!-- 🔘 Botones de acción -->
+    <div class="botones-form">
+      <button type="button" (click)="cerrar.emit()" class="btn btn-cancelar waves-effect">
+        Cancelar
+      </button>
+      <button 
+        type="submit"
+        [disabled]="datosFormGroup.invalid || loading()"
+        class="btn blue darken-2 btn-guardar waves-effect"
+      >
+        {{ editando() ? 'Actualizar' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</div>

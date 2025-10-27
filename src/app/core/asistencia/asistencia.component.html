@@ -1,0 +1,31 @@
+<div class="page">
+  <h2>Asistencia / Ventas</h2>
+
+  <div class="filters">
+    <label>Filtrar por salón
+      <select [(ngModel)]="filtroSalon">
+        <option value="">-- todos --</option>
+        <option *ngFor="let s of salonesResource.value()?.data ?? []" [value]="s.id">{{ s.nombre }}</option>
+      </select>
+    </label>
+
+    <label>Filtrar por fecha
+      <input type="date" [(ngModel)]="filtroFecha" />
+    </label>
+  </div>
+
+  <div class="stats">
+    <div>Total boletos vendidos: {{ totalVentas() }}</div>
+    <div>Total recaudado: {{ totalRecaudado() | currency:'USD' }}</div>
+  </div>
+
+  <section class="ventas-list">
+    <h3>Ventas</h3>
+    <div *ngFor="let v of ventasFiltradas()" class="card small">
+      <div class="card-body">
+        <div>{{ v.fechaVenta | slice:0:10 }} - {{ v.precio }}</div>
+        <div>Salón: {{ v.salonId }}</div>
+      </div>
+    </div>
+  </section>
+</div>

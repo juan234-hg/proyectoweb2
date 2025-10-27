@@ -1,0 +1,355 @@
+/* 🌟 Animación general */
+.mobiliario-container {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* 🧭 Título */
+.titulo-gestion {
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #1a237e;
+}
+
+/* 🔍 Barra de búsqueda y filtros */
+.barra-busqueda {
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-bottom: 25px;
+}
+.barra-busqueda select {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  height: 48px !important;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+}
+.barra-busqueda select:focus {
+  border-color: #1565c0;
+  background-color: #fff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.1);
+}
+.boton-buscar i {
+  vertical-align: middle;
+}
+
+/* 💳 Tarjetas de mobiliario - MEJORADAS Y COLORIDAS */
+.card-mobiliario {
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #e3f2fd 0%, #f0f7ff 100%) !important;
+  border: 2px solid #90caf9 !important;
+  box-shadow: 0 4px 12px rgba(21, 101, 192, 0.15) !important;
+}
+
+.card-mobiliario:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(21, 101, 192, 0.25) !important;
+  border-color: #64b5f6 !important;
+  background: linear-gradient(145deg, #bbdefb 0%, #e3f2fd 100%) !important;
+}
+
+.card-mobiliario .card-content {
+  padding: 28px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to bottom, rgba(227, 242, 253, 0.6) 0%, rgba(187, 222, 251, 0.3) 100%) !important;
+}
+
+.nombre-mobiliario {
+  font-weight: 700;
+  color: #0d47a1;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #1976d2;
+}
+
+.icono-tipo {
+  font-size: 32px !important;
+  margin-right: 12px;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(21, 101, 192, 0.3);
+}
+
+.tipo-badge {
+  margin: 12px 0 16px 0;
+}
+
+.badge-tipo {
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.badge-mesa {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%) !important;
+}
+
+.badge-silla {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%) !important;
+}
+
+.card-content p {
+  margin: 10px 0;
+  color: #1a237e;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  display: flex;
+  align-items: center;
+  word-break: break-word;
+  font-weight: 500;
+}
+
+.card-content p strong {
+  margin-left: 6px;
+  margin-right: 4px;
+  color: #0d47a1;
+}
+
+.icono {
+  color: #ffffff !important;
+  margin-right: 10px;
+  font-size: 20px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%) !important;
+  padding: 6px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(21, 101, 192, 0.3);
+}
+
+.estado-mobiliario {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 2px solid #64b5f6;
+}
+
+/* ⚙️ Acciones de tarjeta */
+.card-action {
+  padding: 16px 20px !important;
+  background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%) !important;
+  border-top: 2px solid #0d47a1 !important;
+}
+
+.acciones-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.acciones-card button {
+  margin: 0;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 110px;
+  justify-content: center;
+}
+
+.acciones-card button i {
+  font-size: 18px;
+}
+
+.acciones-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.acciones-card .btn-editar {
+  background: linear-gradient(135deg, #ffd54f 0%, #ffa726 100%) !important;
+  color: #1a237e !important;
+}
+
+.acciones-card .btn-editar:hover {
+  background: linear-gradient(135deg, #ffca28 0%, #ff9800 100%) !important;
+}
+
+.acciones-card .btn-eliminar {
+  background: linear-gradient(135deg, #ef5350 0%, #d32f2f 100%) !important;
+  color: white !important;
+}
+
+.acciones-card .btn-eliminar:hover {
+  background: linear-gradient(135deg, #e53935 0%, #c62828 100%) !important;
+}
+
+/* 📭 Mensaje vacío */
+.mensaje-vacio {
+  padding: 60px 20px !important;
+  color: #9e9e9e;
+}
+.mensaje-vacio i {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 15px;
+  color: #bdbdbd;
+}
+.mensaje-vacio p {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* 📄 Paginador */
+.paginador-container {
+  margin-top: 25px;
+}
+.pagination {
+  border-radius: 8px;
+  background: #fafafa;
+  padding: 5px 10px;
+}
+.pagination li.active a {
+  background-color: #1565c0 !important;
+  color: #fff !important;
+}
+
+/* 🪟 Modal mejorado */
+.modal-overlay.active {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+.modal-container {
+  width: 95%;
+  max-width: 900px;
+  border-radius: 12px;
+  overflow: hidden;
+  animation: modalShow 0.3s ease;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+}
+.modal-titulo {
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0;
+}
+.modal-body {
+  padding: 20px;
+  background: #fff;
+}
+.modal-footer {
+  padding: 15px 20px;
+  background: #f5f5f5;
+  border-top: 1px solid #e0e0e0;
+}
+.modal-footer .btn {
+  margin-left: 8px;
+}
+.modal-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+.modal-close:hover {
+  transform: rotate(90deg);
+}
+
+/* 🔔 Mensajes */
+.mensaje-error {
+  border-radius: 8px;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 🎨 Badges personalizados */
+.new.badge {
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+}
+.new.badge.orange {
+  background-color: #FF9800 !important;
+}
+
+/* 🔄 Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalShow {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Responsive */
+@media only screen and (max-width: 992px) {
+  .card-mobiliario {
+    min-height: 400px;
+  }
+  
+  .nombre-mobiliario {
+    font-size: 1.3rem;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .barra-busqueda .col {
+    margin-bottom: 10px;
+  }
+  .boton-buscar {
+    width: 100%;
+  }
+  .card-mobiliario {
+    min-height: auto;
+    margin-bottom: 20px;
+  }
+  
+  .card-content p {
+    font-size: 0.9rem;
+  }
+  
+  .acciones-card {
+    flex-direction: column;
+  }
+  
+  .acciones-card button {
+    width: 100%;
+  }
+}
